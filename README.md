@@ -39,4 +39,6 @@ API ID `site` のオブジェクト形式 API に、次のテキストフィー�
 - PR とローカルはキーなしで検証できます。`node --test tools/build-site.test.mjs` と `node tools/build-site.mjs dist` を実行します。dist は新規のディレクトリを指定してください。
 - 本番切り替え前に、GitHub Pages が main のルートから公開されていることを記録します。接続確認後に、Pages の Source を GitHub Actions に変更し、リポジトリ変数 `MICROCMS_PAGES_ENABLED` を `true` にしてからワークフローを手動実行します。公開中のドメインや DNS は変更しません。
 - 有効化後は microCMS の「公開」で更新され、15 分ごとの定期ビルドで取り込みます。GitHub 側の待ち時間やサイトキャッシュで遅れる場合があります。急ぐ場合は Actions から手動実行できます。取得に失敗した場合はデプロイせず、前の公開内容を残します。
+- 更新を取り消す場合は、CMS 側で元の文または差し替え文を公開し、Actions から手動ビルドして、公開ページで反映を確認します。空欄にして公開すると Git にある既存文に戻ります。CMS の「公開終了」だけでは前回の公開サイトから文面は消えません。
+- 公開リポジトリで 60 日間 GitHub 上の活動がない場合、GitHub は定期実行を停止します。停止時は Actions でワークフローを再有効化し、手動実行してください。[GitHub の仕様](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
 - 切り戻す場合は、変数 `MICROCMS_PAGES_ENABLED` を無効にして、Pages の Source を main のルート公開に戻します。
